@@ -32,8 +32,11 @@ Sample Distribution
 ### 1️⃣ Data Preprocessing & Cleaning 🧹
 
 - Loaded all MRI scans and resized them to 224×224 pixels.
+
 - Normalized pixel values to [0,1] and preprocessed with tf.keras.applications.resnet50.preprocess_input.
+
 - Encoded class labels using LabelEncoder → one-hot vectors.
+
 - Created data generators for efficient batch loading and augmentation.
 
 ---
@@ -72,7 +75,9 @@ Key Configurations:
 Used callbacks to control overfitting and optimize learning:
 
 - ModelCheckpoint → saves best weights
+
 - ReduceLROnPlateau → lowers learning rate when val_loss stops improving
+
 - EarlyStopping → halts training if no progress in val_accuracy
 
 After initial training (frozen base), the last 40 layers of ResNet50 were unfrozen for fine-tuning, improving generalization.
@@ -153,26 +158,6 @@ Brain-Tumor-Classification/
 ├── Testing/                             # Testing data
 ├── README.md                            # Documentation
 └── requirements.txt                     # Dependencies
-
-```
----
-
-## ⚙️ Installation & Setup
-
-```bash
-# Clone repo
-git clone https://github.com/Rose1509/Brain-Tumor-Classification.git
-cd Brain-Tumor-Classification
-
-# Create virtual environment
-python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Run the notebook
-jupyter notebook "Brain Tumor Classification.ipynb"
 
 ```
 
